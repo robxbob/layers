@@ -2,8 +2,15 @@
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
 
+import react from "@astrojs/react";
+
 // https://astro.build/config
 export default defineConfig({
+  vite: {
+    ssr: {
+      noExternal: ["@layers/table"],
+    },
+  },
   integrations: [
     starlight({
       title: "My Docs",
@@ -20,7 +27,12 @@ export default defineConfig({
           label: "Reference",
           autogenerate: { directory: "reference" },
         },
+        {
+          label: "Test",
+          autogenerate: { directory: "test" },
+        },
       ],
     }),
+    react(),
   ],
 });

@@ -17,7 +17,10 @@
   ],
   "type": "module",
   "exports": {
-    ".": "./dist/index.mjs",
+    ".": {
+      "development": "./src/index.ts",
+      "import": "./dist/index.mjs"
+    },
     "./package.json": "./package.json"
   },
   "publishConfig": {
@@ -34,12 +37,11 @@
     "@types/node": "^25.5.0",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
-    "@typescript/native-preview": "7.0.0-dev.20260328.1",
     "@vitejs/plugin-react": "catalog:",
     "bumpp": "^11.0.1",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "typescript": "^6.0.2",
+    "typescript": "catalog:",
     "vite-plus": "^0.1.14"
   },
   "peerDependencies": {
